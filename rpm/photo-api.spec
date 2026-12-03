@@ -15,10 +15,13 @@ BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(gstreamer-1.0)
 BuildRequires:  pkgconfig(gstreamer-base-1.0)
 BuildRequires:  pkgconfig(gstreamer-pbutils-1.0)
+BuildRequires:  pkgconfig(gstreamer-plugins-bad-1.0)
 BuildRequires:  pkgconfig(gstreamer-video-1.0)
 BuildRequires:  pkgconfig(nemo-gstreamer-interfaces-1.0)
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Quick)
+BuildRequires:  pkgconfig(libcamera)
+BuildRequires:  libjpeg-devel
 BuildRequires:  python3-yaml
 
 %description
@@ -37,6 +40,13 @@ Summary: GStreamer integration for photo-api
 Requires: photo-api = %{version}-%{release}
 
 %description gstreamer
+%{summary}
+
+%package libcamera
+Summary: libcamera backend plugin for photo-api
+Requires: photo-api = %{version}-%{release}
+
+%description libcamera
 %{summary}
 
 %package qt5
@@ -80,6 +90,9 @@ Requires: photo-api = %{version}-%{release}
 %files gstreamer
 %license LICENSES/LGPL-2.1.txt
 %{_libdir}/gstreamer-1.0/libgstphotoplugin.so
+
+%files libcamera
+%{_libdir}/photo-plugins/libphoto-plugin-libcamera.so
 
 %files qt5
 %dir %{_libdir}/qt5/qml/org/sailfishos/PhotoApi
